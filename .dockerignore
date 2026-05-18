@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.gitignore
+*.md
+docker
+docker-compose*.yml
+.env*
+!.env.public
+Dockerfile
+docs
+misc
+Makefile
+biome.json
+vitest.config.ts
+.vscode

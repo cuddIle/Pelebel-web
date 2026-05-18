@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  userId                String
+  accountId             String
+  providerId            String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+  @@map("account")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  expiresAt DateTime
+  token     String   @unique
+  ipAddress String?
+  userAgent String?
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("session")
+}
+
+model User {
+  id                 String              @id @default(cuid())
+  name               String?
+  email              String?             @unique
+  emailVerified      Boolean             @default(false)
+  image              String?
+  password           String?
+  mustChangePassword Boolean             @default(false)
+  settingsJson       String?
+  status             String              @default("pending") // pending, active
+  planType           String?             // parent, speech-therapist, school
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  accounts           Account[]
+  classAssignments   ClassesAssignment[]
+  schoolAdmins       SchoolAdmin[]
+  schoolAssignments  SchoolAssignment[]
+  scores             Score[]
+  sessions           Session[]
+  student            Student?
+  teacher            Teacher?
+
+  @@map("users")
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([identifier, value])
+  @@map("verification")
+}
+
+model School {
+  id                String             @id @default(cuid())
+  name              String
+  classes           Class[]
+  schoolAdmins      SchoolAdmin[]
+  schoolAssignments SchoolAssignment[]
+
+  @@map("schools")
+}
+
+model Class {
+  id               String              @id @default(cuid())
+  name             String
+  schoolId         String
+  school           School              @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  classAssignments ClassesAssignment[]
+
+  @@map("classes")
+}
+
+model Teacher {
+  userId String @id
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("teachers")
+}
+
+model Student {
+  userId      String       @id
+  username    String       @unique
+  parentEmail String?
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessCodes AccessCode[]
+
+  @@map("students")
+}
+
+model AccessCode {
+  id        String   @id @default(cuid())
+  code      String
+  studentId String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  student   Student  @relation(fields: [studentId], references: [userId], onDelete: Cascade)
+
+  @@index([studentId])
+  @@index([expiresAt])
+  @@map("access_codes")
+}
+
+model ClassesAssignment {
+  id      String @id @default(cuid())
+  classId String
+  userId  String
+  class   Class  @relation(fields: [classId], references: [id], onDelete: Cascade)
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("classes_assignments")
+}
+
+model SchoolAssignment {
+  id       String @id @default(cuid())
+  schoolId String
+  userId   String
+  school   School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("school_assignments")
+}
+
+model SchoolAdmin {
+  id       String @id @default(cuid())
+  schoolId String
+  userId   String
+  school   School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("school_admins")
+}
+
+model Score {
+  id                     String   @id @default(cuid())
+  userId                 String
+  gameName               String
+  gameDifficulty         String
+  gameStartTime          DateTime
+  gameEndTime            DateTime
+  gameType               String
+  successes              Int
+  userHappinessScore     Float?
+  userConcentrationScore Float?
+  user                   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("scores")
+}
+
+model Plan {
+  id            String  @id @default(cuid())
+  name          String  @unique
+  studentLimit  Int
+  isEnterprise  Boolean @default(false)
+  basicPrice    Int     // Price in cents
+  advancedPrice Int     // Price in cents
+
+  @@map("plans")
+}

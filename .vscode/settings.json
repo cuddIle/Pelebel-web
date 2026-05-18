@@ -1,0 +1,13 @@
+{
+	"explorer.fileNesting.enabled": true,
+	"explorer.fileNesting.patterns": {
+		"tsconfig.json": "tsconfig.*, *.config.ts, *.config.js, *.config.mjs, *.config.cjs, next-env.d.ts, biome.json, .gitignore",
+		"env.ts": ".env*",
+		"Makefile": "*mk"
+	},
+	"files.exclude": {
+		".next": true,
+		"node_modules": true,
+		".mypy_cache": true
+	}
+}

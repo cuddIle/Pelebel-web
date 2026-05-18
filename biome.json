@@ -1,0 +1,138 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.3.11/schema.json",
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"recommended": true,
+			"style": {
+				"noDefaultExport": "off",
+				"useFilenamingConvention": {
+					"level": "error",
+					"options": {
+						"requireAscii": true,
+						"filenameCases": ["camelCase", "PascalCase", "kebab-case"]
+					}
+				},
+				"useNamingConvention": {
+					"level": "error",
+					"options": {
+						"strictCase": false,
+						"conventions": [
+							{
+								"selector": {
+									"kind": "function"
+								},
+								"formats": ["camelCase", "PascalCase", "CONSTANT_CASE"]
+							},
+							{
+								"selector": {
+									"kind": "variable"
+								},
+								"formats": ["camelCase", "CONSTANT_CASE"]
+							},
+							{
+								"selector": {
+									"kind": "typeLike"
+								},
+								"formats": ["PascalCase"]
+							},
+							{
+								"selector": {
+									"kind": "interface"
+								},
+								"formats": ["PascalCase"]
+							},
+							{
+								"selector": {
+									"kind": "typeAlias"
+								},
+								"formats": ["PascalCase"]
+							},
+							{
+								"selector": {
+									"kind": "objectLiteralProperty"
+								},
+								"formats": ["camelCase", "PascalCase", "CONSTANT_CASE"]
+							}
+						]
+					}
+				},
+				"noRestrictedImports": {
+					"level": "error",
+					"options": {
+						"paths": {
+							"react-icons/fa": "Use only react-icons/ for icons",
+							"react-icons/fa6": "Use only react-icons/fi for icons",
+							"react-icons/ai": "Use only react-icons/fi for icons",
+							"react-icons/bi": "Use only react-icons/fi for icons",
+							"react-icons/bs": "Use only react-icons/fi for icons",
+							"react-icons/cg": "Use only react-icons/fi for icons",
+							"react-icons/ci": "Use only react-icons/fi for icons",
+							"react-icons/di": "Use only react-icons/fi for icons",
+							"react-icons/ri": "Use only react-icons/fi for icons",
+							"react-icons/fc": "Use only react-icons/fi for icons",
+							"react-icons/gi": "Use only react-icons/fi for icons",
+							"react-icons/go": "Use only react-icons/fi for icons",
+							"react-icons/gr": "Use only react-icons/fi for icons",
+							"react-icons/hi": "Use only react-icons/fi for icons",
+							"react-icons/hi2": "Use only react-icons/fi for icons",
+							"react-icons/im": "Use only react-icons/fi for icons",
+							"react-icons/io": "Use only react-icons/fi for icons",
+							"react-icons/io5": "Use only react-icons/fi for icons",
+							"react-icons/lia": "Use only react-icons/fi for icons",
+							"react-icons/lu": "Use only react-icons/fi for icons",
+							"react-icons/md": "Use only react-icons/fi for icons",
+							"react-icons/pi": "Use only react-icons/fi for icons",
+							"react-icons/rx": "Use only react-icons/fi for icons",
+							"react-icons/si": "Use only react-icons/fi for icons",
+							"react-icons/sl": "Use only react-icons/fi for icons",
+							"react-icons/tb": "Use only react-icons/fi for icons",
+							"react-icons/tfi": "Use only react-icons/fi for icons",
+							"react-icons/ti": "Use only react-icons/fi for icons",
+							"react-icons/vsc": "Use only react-icons/fi for icons",
+							"react-icons/wi": "Use only react-icons/fi for icons"
+						}
+					}
+				}
+			},
+			"nursery": {},
+			"complexity": {
+				"noExcessiveCognitiveComplexity": {
+					"level": "error",
+					"options": {
+						"maxAllowedComplexity": 15
+					}
+				},
+				"noExcessiveLinesPerFunction": {
+					"level": "warn",
+					"options": {
+						"maxLines": 140
+					}
+				}
+			}
+		}
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab",
+		"lineWidth": 100
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "double",
+			"semicolons": "asNeeded",
+			"trailingCommas": "es5"
+		}
+	},
+	"files": {
+		"includes": ["**", "!**/node_modules", "!**/.next", "!**/dist", "!**/build"],
+		"maxSize": 25000
+	}
+}

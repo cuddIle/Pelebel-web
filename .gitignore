@@ -1,0 +1,49 @@
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# testing
+coverage
+
+# next.js
+.next/
+out/
+
+# production
+build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files
+.env
+.env.private
+.env.development
+.env.production
+.env*.local
+
+# deploy secrets (keep .example files)
+deploy/.env.*
+!deploy/.env.private.example
+
+# terraform
+deploy/terraform/.terraform/
+deploy/terraform/terraform.tfstate*
+deploy/terraform/.terraform.lock.hcl
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+/src/generated/prisma
+
+playwright-mcp/
+
+.gitbk/

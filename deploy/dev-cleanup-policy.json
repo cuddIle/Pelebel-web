@@ -1,0 +1,8 @@
+[{
+  "name": "expire-dev-images",
+  "action": { "type": "Delete" },
+  "condition": {
+    "tagPrefixes": ["dev-"],
+    "olderThan": "604800s"
+  }
+}]
